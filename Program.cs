@@ -34,6 +34,8 @@ namespace ComputerAssembly
             Console.WriteLine($"Оперативная память добавлена: {result5}");
             Console.WriteLine($"Вторая видеокарта добавлена: {result6}");
 
+            Console.WriteLine();
+            computer1.PrintAllComponents();
         }
     }
 }
