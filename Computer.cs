@@ -38,15 +38,9 @@ namespace ComputerAssembly
             return true;
         }
 
-        public bool AddVideoCard(string name, string manufacturer, int memoryGB, int coreClockMHz)
+        public void AddVideoCard(string name, string manufacturer, int memoryGB, int coreClockMHz)
         {
-            if (_card != null)
-            {
-                return false;
-            }
 
-            _card = new VideoCard(string name, string manufacturer, int memoryGB, int coreClockMHz);
-            return true;
         }
 
         public void AddStorage(string name, string manufacturer, string type, int capacityGB)
