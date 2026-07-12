@@ -4,8 +4,8 @@ namespace ComputerAssembly
 {
     public class Component
     {
-        private string _name;
-        private string _manufacturer;
+        protected string _name;
+        protected string _manufacturer;
 
         public Component(string name, string manufacturer)
         {
