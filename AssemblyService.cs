@@ -21,5 +21,10 @@ namespace ComputerAssembly
 
             _computers = new List<Computer>();
         }
+
+        public List<Computer> GetComputers()
+        {
+            return _computers;
+        }
     }
 }
