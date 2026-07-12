@@ -27,6 +27,11 @@ namespace ComputerAssembly
             _randomAccessMemory = null;
         }
 
+        public string GetName()
+        {
+            return _name;
+        }
+
         public bool AddProcessor(string name, string manufacturer, int cores, double frequency)
         {
             if (_processor != null)
