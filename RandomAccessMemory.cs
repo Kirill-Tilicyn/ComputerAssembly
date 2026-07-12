@@ -10,8 +10,19 @@ namespace ComputerAssembly
         public RandomAccessMemory (string name, string manufacturer, int capacityGB, string type)
             : base (name, manufacturer)
         {
-            _capacityGB = capacityGB;
-            _type = type;
+            if (capacityGB > 0)
+            {
+                _capacityGB = capacityGB;
+            }
+            else
+            {
+                _capacityGB = 4;
+            }
+
+            if (string.IsNullOrEmpty (type))
+            {
+                _type = "DDR4";
+            }
         }
 
         public override string GetInfo()
