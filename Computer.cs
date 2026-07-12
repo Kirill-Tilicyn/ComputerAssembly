@@ -75,5 +75,44 @@ namespace ComputerAssembly
             _randomAccessMemory = new RandomAccessMemory(name, manufacturer, capacityGB, type);
             return true;
         }
+
+        public void PrintAllComponents()
+        {
+            if (_processor != null)
+            {
+                Console.WriteLine(_processor.GetInfo());
+            }
+            else
+            {
+                Console.WriteLine("Процессор: не установлен\n");
+            }
+
+            if (_card != null)
+            {
+                Console.WriteLine(_card.GetInfo());
+            }
+            else
+            {
+                Console.WriteLine("Видеокарта: не установлена\n");
+            }
+
+            if (_randomAccessMemory != null)
+            {
+                Console.WriteLine(_randomAccessMemory.GetInfo());
+            }
+            else
+            {
+                Console.WriteLine("Оперативная память: не установлена\n");
+            }
+
+            if (_storage != null)
+            {
+                Console.WriteLine(_storage.GetInfo());
+            }
+            else
+            {
+                Console.WriteLine("Накопитель: не установлен\n");
+            }
+        }
     }
 }
