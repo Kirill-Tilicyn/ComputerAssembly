@@ -60,9 +60,15 @@ namespace ComputerAssembly
             return true;
         }
 
-        public void AddRandomAccessMemory(string name, string manufacturer, int capacityGB, string type)
+        public bool AddRandomAccessMemory(string name, string manufacturer, int capacityGB, string type)
         {
+            if (_randomAccessMemory != null)
+            {
+                return false;
+            }
 
+            _randomAccessMemory = new RandomAccessMemory(name, manufacturer, capacityGB, type);
+            return true;
         }
     }
 }
