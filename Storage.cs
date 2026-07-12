@@ -10,8 +10,23 @@ namespace ComputerAssembly
         public Storage (string name, string manufacturer, string type, int capacityGB)
             : base (name, manufacturer)
         {
-            _type = type;
-            _capacityGB = capacityGB;
+            if (string.IsNullOrEmpty(name))
+            {
+                _type = "SSD";
+            }
+            else
+            {
+                _type = name;
+            }
+
+            if (capacityGB > 0)
+            {
+                _capacityGB = capacityGB;
+            }
+            else
+            {
+                _capacityGB = 500;
+            }
         }
 
         public override string GetInfo()
