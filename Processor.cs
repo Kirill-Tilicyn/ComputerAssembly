@@ -10,8 +10,23 @@ namespace ComputerAssembly
         public Processor (string name, string manufacturer, int cores, double frequency) 
             : base (name, manufacturer)
         {
-            _cores = cores;
-            _frequency = frequency;
+            if (cores > 0)
+            {
+                _cores = cores;
+            }
+            else
+            {
+                _cores = 1;
+            }
+
+            if (frequency > 0)
+            {
+                _frequency = frequency;
+            }
+            else
+            {
+                _frequency = 0.1;
+            }
         }
 
         public override string GetInfo()
