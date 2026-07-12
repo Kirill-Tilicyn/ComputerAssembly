@@ -49,9 +49,15 @@ namespace ComputerAssembly
             return true;
         }
 
-        public void AddStorage(string name, string manufacturer, string type, int capacityGB)
+        public bool AddStorage(string name, string manufacturer, string type, int capacityGB)
         {
+            if (_storage != null)
+            {
+                return false;
+            }
 
+            _storage = new Storage(name, manufacturer, type, capacityGB);
+            return true;
         }
 
         public void AddRandomAccessMemory(string name, string manufacturer, int capacityGB, string type)
