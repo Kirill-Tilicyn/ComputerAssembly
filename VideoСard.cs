@@ -10,8 +10,23 @@ namespace ComputerAssembly
         public VideoCard (string name, string manufacturer, int memoryGB, int coreClockMHz)
             : base (name, manufacturer)
         {
-            _memoryGB = memoryGB;
-            _coreClockMHz = coreClockMHz;
+            if (memoryGB > 0)
+            {
+                _memoryGB = memoryGB;
+            }
+            else
+            {
+                _memoryGB = 8;
+            }
+
+            if (coreClockMHz > 0)
+            {
+                _coreClockMHz = coreClockMHz;
+            }
+            else
+            {
+                _coreClockMHz = 100;
+            }    
         }
 
         public override string GetInfo()
