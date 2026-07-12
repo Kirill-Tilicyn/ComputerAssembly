@@ -4,8 +4,8 @@ namespace ComputerAssembly
 {
     public class Processor : Component
     {
-        public int _cores;
-        public double _frequency;
+        private int _cores;
+        private double _frequency;
 
         public Processor (string name, string manufacturer, int cores, double frequency) 
             : base (name, manufacturer)
