@@ -13,5 +13,10 @@ namespace ComputerAssembly
             _cores = cores;
             _frequency = frequency;
         }
+
+        public override string GetInfo()
+        {
+            return $"{base.GetInfo()}\nЯдер: {_cores}. Частота: {_frequency}";
+        }
     }
 }

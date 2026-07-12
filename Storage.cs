@@ -13,5 +13,10 @@ namespace ComputerAssembly
             _type = type;
             _capacityGB = capacityGB;
         }
+
+        public override string GetInfo()
+        {
+            return $"{base.GetInfo()}\nТип: {_type}. Объем памяти, ГБ: {_capacityGB}";
+        }
     }
 }

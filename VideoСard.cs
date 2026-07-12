@@ -13,5 +13,10 @@ namespace ComputerAssembly
             _memoryGB = memoryGB;
             _coreClockMHz = coreClockMHz;
         }
+
+        public override string GetInfo()
+        {
+            return $"{base.GetInfo()}\nПамять, ГБ: {_memoryGB}. Частота ядра, МГц: {_coreClockMHz}";
+        }
     }
 }

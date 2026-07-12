@@ -27,5 +27,10 @@ namespace ComputerAssembly
                 _manufacturer = manufacturer;
             }
         }
+
+        public virtual string GetInfo()
+        {
+            return $"Название: {_name}. Производитель: {_manufacturer}";
+        }
     }
 }
