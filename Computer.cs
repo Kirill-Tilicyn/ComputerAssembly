@@ -27,22 +27,22 @@ namespace ComputerAssembly
             _randomAccessMemory = null;
         }
 
-        public void AddProcessor()
+        public void AddProcessor(string name, string manufacturer, int cores, double frequency)
         {
 
         }
 
-        public void AddVideoCard()
+        public void AddVideoCard(string name, string manufacturer, int memoryGB, int coreClockMHz)
         {
 
         }
 
-        public void AddStorage()
+        public void AddStorage(string name, string manufacturer, string type, int capacityGB)
         {
 
         }
 
-        public void AddRandomAccessMemory()
+        public void AddRandomAccessMemory(string name, string manufacturer, int capacityGB, string type)
         {
 
         }
