@@ -27,9 +27,15 @@ namespace ComputerAssembly
             _randomAccessMemory = null;
         }
 
-        public void AddProcessor(string name, string manufacturer, int cores, double frequency)
+        public bool AddProcessor(string name, string manufacturer, int cores, double frequency)
         {
+            if (_processor != null)
+            {
+                return false;
+            }
 
+            _processor = new Processor(name, manufacturer, cores, frequency);
+            return true;
         }
 
         public void AddVideoCard(string name, string manufacturer, int memoryGB, int coreClockMHz)
