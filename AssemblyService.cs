@@ -26,5 +26,16 @@ namespace ComputerAssembly
         {
             return _computers;
         }
+
+        public bool AddComputer(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return false;
+            }
+            
+            _computers.Add(new Computer(name));
+            return true;
+        }
     }
 }
