@@ -2,14 +2,33 @@
 
 namespace ComputerAssembly
 {
-    public class Processor : Component
+    public class Processor
     {
+        private string _name;
+        private string _manufacturer;
         private int _cores;
         private double _frequency;
 
         public Processor (string name, string manufacturer, int cores, double frequency) 
-            : base (name, manufacturer)
         {
+            if (string.IsNullOrEmpty(name))
+            {
+                _name = "Неизвестный процессор";
+            }
+            else
+            {
+                _name = name;
+            }
+
+            if (string.IsNullOrEmpty(manufacturer))
+            {
+                _manufacturer = "Неизвестный производитель";
+            }
+            else
+            {
+                _manufacturer = manufacturer;
+            }
+
             if (cores > 0)
             {
                 _cores = cores;
@@ -29,9 +48,9 @@ namespace ComputerAssembly
             }
         }
 
-        public override string GetInfo()
+        public string GetInfo()
         {
-            return $"{base.GetInfo()}\nЯдер: {_cores}. Частота: {_frequency}";
+            return $"Название: {_name}. Производитель: {_manufacturer}. Ядер: {_cores}. Частота: {_frequency}";
         }
     }
 }
