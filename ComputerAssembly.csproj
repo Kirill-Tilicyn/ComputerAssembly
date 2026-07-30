@@ -44,7 +44,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AssemblyService.cs" />
-    <Compile Include="Component.cs" />
     <Compile Include="Computer.cs" />
     <Compile Include="Processor.cs" />
     <Compile Include="Program.cs" />
