@@ -78,13 +78,15 @@ namespace ComputerAssembly
 
         public void PrintAllComponents()
         {
+            Console.WriteLine($"Название компьютера: {GetName()}");
+
             if (_processor != null)
             {
                 Console.WriteLine(_processor.GetInfo());
             }
             else
             {
-                Console.WriteLine("Процессор: не установлен\n");
+                Console.WriteLine("Процессор: не установлен");
             }
 
             if (_card != null)
@@ -93,7 +95,7 @@ namespace ComputerAssembly
             }
             else
             {
-                Console.WriteLine("Видеокарта: не установлена\n");
+                Console.WriteLine("Видеокарта: не установлена");
             }
 
             if (_randomAccessMemory != null)
@@ -102,7 +104,7 @@ namespace ComputerAssembly
             }
             else
             {
-                Console.WriteLine("Оперативная память: не установлена\n");
+                Console.WriteLine("Оперативная память: не установлена");
             }
 
             if (_storage != null)
@@ -111,7 +113,7 @@ namespace ComputerAssembly
             }
             else
             {
-                Console.WriteLine("Накопитель: не установлен\n");
+                Console.WriteLine("Накопитель: не установлен");
             }
         }
     }
