@@ -2,14 +2,33 @@
 
 namespace ComputerAssembly
 {
-    public class RandomAccessMemory : Component
+    public class RandomAccessMemory
     {
+        private string _name;
+        private string _manufacturer;
         private int _capacityGB;
         private string _type;
 
         public RandomAccessMemory (string name, string manufacturer, int capacityGB, string type)
-            : base (name, manufacturer)
         {
+            if (string.IsNullOrEmpty(name))
+            {
+                _name = "Неизвестное название компонента";
+            }
+            else
+            {
+                _name = name;
+            }
+
+            if (string.IsNullOrEmpty(manufacturer))
+            {
+                _manufacturer = "Неизвестный производитель";
+            }
+            else
+            {
+                _manufacturer = manufacturer;
+            }
+
             if (capacityGB > 0)
             {
                 _capacityGB = capacityGB;
@@ -25,9 +44,9 @@ namespace ComputerAssembly
             }
         }
 
-        public override string GetInfo()
+        public string GetInfo()
         {
-            return $"{base.GetInfo()}\nОбъем памяти, ГБ: {_capacityGB}. Тип: {_type}";
+            return $"Название: {_name}. Производитель: {_manufacturer}. Объем памяти, ГБ: {_capacityGB}. Тип: {_type}";
         }
     }
 }
