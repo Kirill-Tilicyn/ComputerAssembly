@@ -2,14 +2,33 @@
 
 namespace ComputerAssembly
 {
-    public class VideoCard : Component
+    public class VideoCard
     {
+        private string _name;
+        private string _manufacturer;
         private int _memoryGB;
         private int _coreClockMHz;
 
         public VideoCard (string name, string manufacturer, int memoryGB, int coreClockMHz)
-            : base (name, manufacturer)
         {
+            if (string.IsNullOrEmpty(name))
+            {
+                _name = "Неизвестная видеокарта";
+            }
+            else
+            {
+                _name = name;
+            }
+
+            if (string.IsNullOrEmpty(manufacturer))
+            {
+                _manufacturer = "Неизвестный производитель";
+            }
+            else
+            {
+                _manufacturer = manufacturer;
+            }
+
             if (memoryGB > 0)
             {
                 _memoryGB = memoryGB;
@@ -29,9 +48,9 @@ namespace ComputerAssembly
             }    
         }
 
-        public override string GetInfo()
+        public string GetInfo()
         {
-            return $"{base.GetInfo()}\nПамять, ГБ: {_memoryGB}. Частота ядра, МГц: {_coreClockMHz}";
+            return $"Название: {_name}. Производитель: {_manufacturer}. Память, ГБ: {_memoryGB}. Частота ядра, МГц: {_coreClockMHz}";
         }
     }
 }
