@@ -2,14 +2,33 @@
 
 namespace ComputerAssembly
 {
-    public class Storage : Component
+    public class Storage
     {
+        private string _name;
+        private string _manufacturer;
         private string _type;
         private int _capacityGB;
 
         public Storage (string name, string manufacturer, string type, int capacityGB)
-            : base (name, manufacturer)
         {
+            if (string.IsNullOrEmpty(name))
+            {
+                _name = "Неизвестная оперативная память";
+            }
+            else
+            {
+                _name = name;
+            }
+
+            if (string.IsNullOrEmpty(manufacturer))
+            {
+                _manufacturer = "Неизвестный производитель";
+            }
+            else
+            {
+                _manufacturer = manufacturer;
+            }
+
             if (string.IsNullOrEmpty(name))
             {
                 _type = "SSD";
@@ -29,9 +48,9 @@ namespace ComputerAssembly
             }
         }
 
-        public override string GetInfo()
+        public string GetInfo()
         {
-            return $"{base.GetInfo()}\nТип: {_type}. Объем памяти, ГБ: {_capacityGB}";
+            return $"Название: {_name}. Производитель: {_manufacturer}. Тип: {_type}. Объем памяти, ГБ: {_capacityGB}";
         }
     }
 }
