@@ -42,6 +42,10 @@ namespace ComputerAssembly
             {
                 _type = "DDR4";
             }
+            else
+            {
+                _type = type;
+            }
         }
 
         public string GetInfo()
